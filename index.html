@@ -1,0 +1,766 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pro Victoria U17</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PV U17">
+<meta name="theme-color" content="#C2187A">
+<link rel="apple-touch-icon" href="https://cdn.verovolley.com/wp-content/uploads/2019/07/cropped-logo-vero-volley-png-quadrato-1-180x180.png">
+<link rel="icon" href="https://cdn.verovolley.com/wp-content/uploads/2019/07/cropped-logo-vero-volley-png-quadrato-1-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style id="pagestyle">
+/* Layout: una colonna da telefono. Barra settimana in alto, un biglietto per giorno, navigazione in basso. */
+:root {
+  --bg: #F3F5F4;
+  --surface: #FFFFFF;
+  --ink: #14232B;
+  --muted: #5F7078;
+  --line: #DCE3E1;
+  --accent: #C2187A;
+  --accent-ink: #FFFFFF;
+  --match-bg: #FFF1CC;
+  --match-ink: #5A3D00;
+  --match-line: #E8C766;
+  --rest-bg: #E8ECEB;
+  --p0-bg: #DDEBF7; --p0-ink: #1B4F80;
+  --p1-bg: #E2EFDA; --p1-ink: #2B6A3B;
+  --p2-bg: #FCE4D6; --p2-ink: #92431C;
+  --danger: #B3261E;
+  --font-display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E171B; --surface: #16242A; --ink: #E7EEF0; --muted: #93A5AC; --line: #26373E;
+    --accent: #F28AC6; --accent-ink: #33061F;
+    --match-bg: #3A2F0E; --match-ink: #FFE08A; --match-line: #7A6420;
+    --rest-bg: #1D2D33;
+    --p0-bg: #1E3A55; --p0-ink: #A9D0F5;
+    --p1-bg: #1F3F2A; --p1-ink: #A8DDB4;
+    --p2-bg: #4A2A18; --p2-ink: #F7BE9B;
+    --danger: #F2A29B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E171B; --surface: #16242A; --ink: #E7EEF0; --muted: #93A5AC; --line: #26373E;
+  --accent: #F28AC6; --accent-ink: #33061F;
+  --match-bg: #3A2F0E; --match-ink: #FFE08A; --match-line: #7A6420;
+  --rest-bg: #1D2D33;
+  --p0-bg: #1E3A55; --p0-ink: #A9D0F5;
+  --p1-bg: #1F3F2A; --p1-ink: #A8DDB4;
+  --p2-bg: #4A2A18; --p2-ink: #F7BE9B;
+  --danger: #F2A29B;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.4; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.app { max-width: 640px; margin: 0 auto; padding-inline: 16px; padding-block: 0 88px; }
+
+/* header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 12px 10px; }
+.brand { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.brand h1 { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: .02em; margin: 0; text-transform: uppercase; }
+.badge { font-size: 12px; font-weight: 600; background: var(--accent); color: var(--accent-ink); border-radius: 99px; padding: 2px 10px; white-space: nowrap; }
+.weeknav { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.weeknav button.arrow { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 20px; line-height: 1; }
+.weeknav button.arrow:disabled { opacity: .35; cursor: default; }
+.weeklabel { flex: 1; min-width: 0; text-align: center; }
+.weeklabel b { font-family: var(--font-display); font-size: 22px; font-weight: 700; display: block; line-height: 1.1; }
+.weeklabel span { color: var(--muted); font-size: 13px; }
+.today { margin-top: 8px; width: 100%; min-height: 36px; border: 1px dashed var(--line); background: transparent; border-radius: 10px; color: var(--accent); font-weight: 600; }
+
+/* day cards */
+.days { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.day { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: left; width: 100%; }
+.day.is-today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.day.past { background: var(--rest-bg); border-style: dashed; color: var(--muted); }
+.day.past .date .num, .day.past .date .wd, .day.past .date .mo { color: var(--muted); }
+.day.past .time { color: var(--muted); text-decoration: line-through; }
+.day.past .pill, .day.past .match { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.day.past .match .m, .day.past .match .where { text-decoration: line-through; }
+.donetag { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+details.pastbox { margin-top: 14px; }
+details.pastbox > summary { font-family: var(--font-display); font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--muted); }
+details.pastbox .list { margin-top: 8px; }
+.date { text-align: center; padding-top: 2px; }
+.date .wd { font-family: var(--font-display); font-weight: 600; font-size: 14px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+.date .num { font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1; }
+.date .mo { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.time { font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.time small { font-family: var(--font-body); font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-right: 6px; }
+.rides { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ride { min-width: 0; }
+.ride .lab { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.pill { display: block; margin-top: 2px; border-radius: 10px; padding: 7px 10px; font-weight: 600; overflow-wrap: anywhere; }
+.pill.p0 { background: var(--p0-bg); color: var(--p0-ink); }
+.pill.p1 { background: var(--p1-bg); color: var(--p1-ink); }
+.pill.p2 { background: var(--p2-bg); color: var(--p2-ink); }
+.pill.rest { background: var(--rest-bg); color: var(--muted); font-weight: 500; }
+.pill.free { border: 1px dashed var(--line); color: var(--muted); font-weight: 500; }
+.rest-tag { display: inline-block; align-self: flex-start; background: var(--rest-bg); color: var(--muted); border-radius: 8px; padding: 3px 10px; font-weight: 500; }
+.nothing { color: var(--muted); }
+.match { background: var(--match-bg); color: var(--match-ink); border: 1px solid var(--match-line); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+.match + .match { margin-top: 0; }
+.match .m { font-weight: 600; overflow-wrap: anywhere; }
+.match .where { font-size: 13px; overflow-wrap: anywhere; }
+.match a { color: inherit; font-weight: 600; font-size: 13px; text-decoration: underline; text-underline-offset: 2px; display: inline-block; min-height: 24px; }
+.note { font-size: 13px; color: var(--muted); }
+.match .res { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: .04em; }
+.editHint { font-size: 12px; color: var(--accent); font-weight: 600; }
+
+/* lists */
+.sec { font-family: var(--font-display); font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin: 14px 0 8px; }
+.list { display: flex; flex-direction: column; gap: 10px; }
+.mrow { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.mrow.past { background: var(--rest-bg); border-style: dashed; }
+.mrow.past .when { color: var(--muted); text-decoration: line-through; }
+.mrow.past .match { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.mrow .when { font-family: var(--font-display); font-weight: 600; font-size: 18px; }
+.cat { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 8px; margin-right: 6px; background: var(--accent); color: var(--accent-ink); }
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 14px; padding: 20px 16px; color: var(--muted); text-align: center; margin-top: 12px; }
+
+/* summary */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tile { border-radius: 14px; padding: 12px 10px; text-align: center; }
+.tile.p0 { background: var(--p0-bg); color: var(--p0-ink); }
+.tile.p1 { background: var(--p1-bg); color: var(--p1-ink); }
+.tile.p2 { background: var(--p2-bg); color: var(--p2-ink); }
+.tile b { font-family: var(--font-display); font-size: 34px; line-height: 1; display: block; font-variant-numeric: tabular-nums; }
+.tile .n { font-weight: 600; }
+.tile small { display: block; font-size: 12px; opacity: .85; margin-top: 2px; }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 10px; text-align: center; white-space: nowrap; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+td:first-child, th:first-child { text-align: left; }
+tr:last-child td { border-bottom: 0; }
+
+/* bottom nav */
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.nav div { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); }
+.nav button { background: none; border: 0; min-height: 56px; font-family: var(--font-display); font-size: 17px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.nav button[aria-current="page"] { color: var(--accent); box-shadow: inset 0 3px 0 var(--accent); }
+
+/* editor sheet */
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--surface); width: 100%; max-width: 640px; border-radius: 18px 18px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); max-height: 92%; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.sheet h2 { margin: 0; font-family: var(--font-display); font-size: 24px; text-transform: uppercase; }
+.sheet label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 3px; }
+.sheet input, .sheet select { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--bg); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+.btn { min-height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-weight: 600; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.danger { color: var(--danger); grid-column: 1 / -1; }
+.err { color: var(--danger); font-size: 13px; min-height: 18px; }
+@media (prefers-reduced-motion: no-preference) { .day, .mrow { transition: box-shadow .15s; } }
+
+.pubbar { position: fixed; left: 0; right: 0; bottom: calc(56px + env(safe-area-inset-bottom, 0px)); z-index: 7; background: var(--match-bg); color: var(--match-ink); border-top: 1px solid var(--match-line); }
+.pubbar div { max-width: 640px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px; }
+.pubbar span { flex: 1; min-width: 0; font-weight: 600; }
+.pubbar .btn { min-height: 40px; padding-inline: 16px; }
+.foot { margin-top: 16px; text-align: center; color: var(--muted); font-size: 12px; }
+
+/* sfondo e testata a tema pallavolo */
+body { background-color: var(--bg); background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'><g fill='none' stroke='%23c2187a' stroke-opacity='.08' stroke-width='2.5' stroke-linecap='round'><circle cx='50' cy='50' r='24'/><path d='M27 44 Q50 30 73 44'/><path d='M44 27 Q62 50 44 73'/><path d='M60 29 Q42 52 62 72'/><circle cx='140' cy='132' r='24'/><path d='M117 126 Q140 112 163 126'/><path d='M134 109 Q152 132 134 155'/><path d='M150 111 Q132 134 152 154'/><path d='M0 90 H180' stroke-dasharray='6 10' stroke-opacity='.05'/></g></svg>"); background-size: 180px 180px; }
+.top { margin-inline: -16px; padding-inline: 16px; background: linear-gradient(135deg, #C2187A 0%, #7A0E4C 100%); color: #fff; border-bottom: 3px solid #FFC2E4; }
+.brand { align-items: center; gap: 10px; }
+.brand .logo { height: 46px; width: auto; max-width: 30%; object-fit: contain; background: #fff; border-radius: 10px; padding: 3px; }
+.brand h1 { margin-right: auto; color: #fff; font-size: 30px; line-height: 1; letter-spacing: .06em; }
+.brand h1 small { display: block; margin-top: 3px; font-family: var(--font-body); font-size: 12px; font-weight: 500; letter-spacing: .08em; opacity: .85; }
+.top .badge { background: #fff; color: #C2187A; }
+.top .weeknav button.arrow { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); color: #fff; }
+.top .weeklabel b { color: #fff; }
+.top .weeklabel span { color: rgba(255,255,255,.82); }
+.top .today { border-color: rgba(255,255,255,.55); color: #fff; }
+.top :focus-visible { outline-color: #FFC2E4; }
+
+/* risultati, gironi, classifiche */
+.day.past .match .m, .day.past .match .where, .mrow.past .match .m, .mrow.past .match .where { text-decoration: none; }
+.day.past .match.played, .mrow.past .match.played { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.gir { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.match .m .gir { display: block; margin-bottom: 1px; }
+.score { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.score .res { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: .04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.wl { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 6px; padding: 2px 8px; }
+.wl.win { background: var(--p1-bg); color: var(--p1-ink); }
+.wl.loss { background: var(--p2-bg); color: var(--p2-ink); }
+.sets { display: flex; flex-wrap: wrap; gap: 4px; }
+.sets span { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; background: var(--bg); color: var(--ink); }
+.sets span.w { border-color: var(--p1-ink); color: var(--p1-ink); }
+.jump { display: block; width: 100%; min-height: 40px; margin-top: 8px; border: 1px dashed var(--line); border-radius: 10px; background: var(--surface); color: var(--accent); font-weight: 600; }
+.stand { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+.stand h3 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; line-height: 1.1; }
+.stand .gir { margin-top: 2px; }
+.standhead { display: flex; align-items: center; gap: 12px; }
+.standhead > div:first-child { flex: 1; min-width: 0; }
+.posbig { text-align: center; background: var(--accent); color: var(--accent-ink); border-radius: 12px; padding: 6px 12px; min-width: 76px; }
+.posbig b { display: block; font-family: var(--font-display); font-size: 30px; line-height: 1; }
+.posbig small { font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+.stand .tablewrap { margin-top: 10px; border-radius: 10px; }
+.stand td.sq { white-space: normal; text-align: left; min-width: 130px; }
+.stand tr.v7 td { background: var(--match-bg); color: var(--match-ink); font-weight: 700; }
+.stand .note { margin-top: 6px; }
+.tiles4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 4px; }
+.tiles4 button { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; min-height: 44px; }
+.tiles4 b { font-family: var(--font-display); font-size: 26px; line-height: 1; display: block; color: var(--accent); }
+.tiles4 span { display: block; font-weight: 600; }
+.tiles4 small { color: var(--muted); font-size: 12px; }
+.nav div { grid-template-columns: repeat(4, 1fr); }
+.nav button { font-size: 15px; letter-spacing: .03em; padding: 0 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+.chips button { min-height: 36px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 14px; color: var(--muted); }
+.chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tally { color: var(--muted); font-size: 14px; margin: 4px 0 2px; }
+.wkhead { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--muted); margin: 18px 0 8px; letter-spacing: .02em; }
+.mrow.past .when { text-decoration: none; color: var(--ink); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; padding: 2px; background: var(--surface); margin: 8px 0 2px; }
+.seg button { min-height: 34px; padding: 0 14px; border: 0; border-radius: 99px; background: transparent; font-weight: 600; font-size: 14px; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.gday { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0 12px; overflow: hidden; }
+.gm { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.gm:last-child { border-bottom: 0; }
+.gm.v7 { background: var(--match-bg); color: var(--match-ink); margin: 0 -12px; padding: 10px 12px; }
+.gm .tm { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.gm .tm > span { font-size: 15px; line-height: 1.2; }
+.gm .tm > span:first-child { text-align: right; }
+.gm .tm > span.w { font-weight: 700; }
+.gm .sc { font-family: var(--font-display); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 44px; text-align: center; }
+.gm .sc.tbd { font-family: inherit; font-size: 13px; font-weight: 600; color: var(--muted); }
+.gm.v7 .sc.tbd { color: inherit; }
+.gm .meta { text-align: center; font-size: 12px; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.gm.v7 .meta { color: inherit; opacity: .8; }
+.stand th, .stand td { padding: 7px 5px; }
+.stand td.sq { min-width: 0; width: 100%; }
+.stand .tablewrap { overflow-x: visible; }
+
+/* calendario iPhone */
+.match .cal { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 2px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); font-weight: 600; font-size: 14px; }
+.match .cal svg { width: 16px; height: 16px; flex: none; }
+.calall { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px; margin: 12px 0 2px; border-radius: 12px; border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 15px; }
+.calall svg { width: 18px; height: 18px; }
+.calnote { font-size: 12px; color: var(--muted); text-align: center; margin-top: 4px; }
+</style>
+<div id="root"></div>
+<script type="application/json" id="seed">{"updated":"2026-12-02T07:30:55.190Z","days":{"2026-10-18":{"partita":"Pro Victoria Fucsia - Cassina Blu h. 11.00","luogo":"Monza - Via Silvio Pellico (Scuola Media Bellani)","gara":"70168","giornata":1,"risultato":"0-3","parziali":"19-25 11-25 21-25"},"2026-10-25":{"partita":"Segrate Gialla - Pro Victoria Fucsia h. 18.30","luogo":"Segrate - Rovagnasco - Via G. Amendola (Palestra Scolastica Ex ITC Mattioli)","gara":"70175","giornata":2,"risultato":"3-0","parziali":"25-14 25-13 25-10"},"2026-10-31":{"partita":"Usmate Blu - Pro Victoria Fucsia h. 15.30","luogo":"Montevecchia - Via del Fontanile 1 (Palestra Comunale)","gara":"70176","giornata":3,"risultato":"0-3","parziali":"13-25 19-25 19-25"},"2026-11-07":{"partita":"Pro Victoria Fucsia - Pol. Ausonia h. 18.00","luogo":"Monza - Via Silvio Pellico (Scuola Media Bellani)","gara":"70182","giornata":4,"risultato":"3-2","parziali":"25-16 25-22 20-25 21-25 19-17"},"2026-11-15":{"partita":"Diavoli Rosa - Pro Victoria Fucsia h. 14.45","luogo":"Brugherio - San Damiano - Viale Sant' Anna (Scuola Media San Damiano)","gara":"70185","giornata":5,"risultato":"3-0","parziali":"25-11 25-19 25-10"},"2026-11-21":{"partita":"Pro Victoria Fucsia - Club Brianza Cavenago h. 18.00","luogo":"Monza - Via Silvio Pellico (Scuola Media Bellani)","gara":"70189","giornata":6,"risultato":"3-1","parziali":"25-22 25-13 18-25 25-19"},"2026-11-28":{"partita":"Argentia Blu - Pro Victoria Fucsia h. 17.30","luogo":"Gorgonzola - Via Molino Vecchio (Palazzo dello Sport Gorgonzola)","gara":"70194","giornata":7,"risultato":"3-0","parziali":"25-22 25-22 27-25"},"2026-12-06":{"partita":"Cassina Blu - Pro Victoria Fucsia h. 15.00","luogo":"Cassina de' Pecchi - Via Trento (Scuola Elementare Trento)","gara":"70196","giornata":8},"2026-12-12":{"partita":"Pro Victoria Fucsia - Segrate Gialla h. 18.00","luogo":"Monza - Via Silvio Pellico (Scuola Media Bellani)","gara":"70203","giornata":9},"2026-12-19":{"partita":"Pro Victoria Fucsia - Usmate Blu h. 18.00","luogo":"Monza - Via Silvio Pellico (Scuola Media Bellani)","gara":"70204","giornata":10},"2027-01-09":{"partita":"Pol. Ausonia - Pro Victoria Fucsia h. 18.00","luogo":"Vimercate - Oreno - Via Tagliamento angolo Via Matteotti (Scuola Elementare A. Negri)","gara":"70210","giornata":11},"2027-01-16":{"partita":"Pro Victoria Fucsia - Diavoli Rosa h. 18.00","luogo":"Monza - Via Silvio Pellico (Scuola Media Bellani)","gara":"70213","giornata":12},"2027-01-23":{"partita":"Club Brianza Cavenago - Pro Victoria Fucsia h. 15.00","luogo":"Cavenago di Brianza - Via San Giulio 10 (Palestra Scuola Media)","gara":"70217","giornata":13},"2027-01-30":{"partita":"Pro Victoria Fucsia - Argentia Blu h. 18.00","luogo":"Monza - Via Silvio Pellico (Scuola Media Bellani)","gara":"70222","giornata":14}},"classifiche":[{"cat":"U17","nome":"Under 17 Femminile","girone":"Girone C · Prima fase","agg":"2026-12-02","righe":[{"pos":1,"squadra":"Diavoli Rosa","pt":21,"g":7,"v":7,"p":0,"sv":21,"sp":1},{"pos":2,"squadra":"Cassina Blu","pt":17,"g":7,"v":6,"p":1,"sv":19,"sp":6},{"pos":3,"squadra":"Segrate Gialla","pt":15,"g":7,"v":5,"p":2,"sv":16,"sp":8},{"pos":4,"squadra":"Argentia Blu","pt":9,"g":7,"v":3,"p":4,"sv":10,"sp":12},{"pos":5,"squadra":"Pro Victoria Fucsia","pt":8,"g":7,"v":3,"p":4,"sv":9,"sp":15,"v7":true},{"pos":6,"squadra":"Club Brianza Cavenago","pt":7,"g":7,"v":2,"p":5,"sv":10,"sp":15},{"pos":7,"squadra":"Pol. Ausonia","pt":7,"g":7,"v":2,"p":5,"sv":10,"sp":17},{"pos":8,"squadra":"Usmate Blu","pt":0,"g":7,"v":0,"p":7,"sv":0,"sp":21}]}],"giornate":{"U17":[{"n":1,"partite":[{"data":"2026-10-18","ora":"11.00","casa":"Pro Victoria Fucsia","ospite":"Cassina Blu","ris":"0-3","parz":"19-25 11-25 21-25"},{"data":"2026-10-18","ora":"15.00","casa":"Usmate Blu","ospite":"Argentia Blu","ris":"0-3","parz":"14-25 14-25 15-25"},{"data":"2026-10-17","ora":"19.30","casa":"Pol. Ausonia","ospite":"Club Brianza Cavenago","ris":"3-2","parz":"25-18 20-25 19-25 27-25 15-9"},{"data":"2026-10-20","ora":"21.00","casa":"Diavoli Rosa","ospite":"Segrate Gialla","ris":"3-0","parz":"25-10 25-18 25-8"}],"rit":false},{"n":2,"partite":[{"data":"2026-10-24","ora":"15.30","casa":"Club Brianza Cavenago","ospite":"Diavoli Rosa","ris":"0-3","parz":"19-25 19-25 23-25"},{"data":"2026-10-24","ora":"17.30","casa":"Argentia Blu","ospite":"Pol. Ausonia","ris":"3-0","parz":"25-15 25-18 25-19"},{"data":"2026-10-25","ora":"15.00","casa":"Cassina Blu","ospite":"Usmate Blu","ris":"3-0","parz":"25-22 25-5 25-8"},{"data":"2026-10-25","ora":"18.30","casa":"Segrate Gialla","ospite":"Pro Victoria Fucsia","ris":"3-0","parz":"25-14 25-13 25-10"}],"rit":false},{"n":3,"partite":[{"data":"2026-10-31","ora":"15.30","casa":"Usmate Blu","ospite":"Pro Victoria Fucsia","ris":"0-3","parz":"13-25 19-25 19-25"},{"data":"2026-10-31","ora":"18.00","casa":"Pol. Ausonia","ospite":"Cassina Blu","ris":"2-3","parz":"20-25 17-25 30-28 25-12 11-15"},{"data":"2026-11-01","ora":"15.30","casa":"Diavoli Rosa","ospite":"Argentia Blu","ris":"3-0","parz":"25-16 25-21 25-14"},{"data":"2026-10-31","ora":"15.30","casa":"Club Brianza Cavenago","ospite":"Segrate Gialla","ris":"1-3","parz":"25-23 10-25 14-25 20-25"}],"rit":false},{"n":4,"partite":[{"data":"2026-11-07","ora":"17.30","casa":"Argentia Blu","ospite":"Club Brianza Cavenago","ris":"0-3","parz":"16-25 17-25 22-25"},{"data":"2026-11-08","ora":"15.00","casa":"Cassina Blu","ospite":"Diavoli Rosa","ris":"1-3","parz":"23-25 24-26 25-20 16-25"},{"data":"2026-11-07","ora":"18.00","casa":"Pro Victoria Fucsia","ospite":"Pol. Ausonia","ris":"3-2","parz":"25-16 25-22 20-25 21-25 19-17"},{"data":"2026-11-08","ora":"15.00","casa":"Segrate Gialla","ospite":"Usmate Blu","ris":"3-0","parz":"25-22 25-13 25-12"}],"rit":false},{"n":5,"partite":[{"data":"2026-11-14","ora":"18.00","casa":"Pol. Ausonia","ospite":"Usmate Blu","ris":"3-0","parz":"25-14 25-11 25-14"},{"data":"2026-11-15","ora":"14.45","casa":"Diavoli Rosa","ospite":"Pro Victoria Fucsia","ris":"3-0","parz":"25-11 25-19 25-10"},{"data":"2026-11-14","ora":"15.30","casa":"Club Brianza Cavenago","ospite":"Cassina Blu","ris":"0-3","parz":"15-25 15-25 6-25"},{"data":"2026-11-14","ora":"17.30","casa":"Argentia Blu","ospite":"Segrate Gialla","ris":"1-3","parz":"25-19 17-25 20-25 28-30"}],"rit":false},{"n":6,"partite":[{"data":"2026-11-22","ora":"15.00","casa":"Cassina Blu","ospite":"Argentia Blu","ris":"3-0","parz":"29-27 25-19 25-16"},{"data":"2026-11-21","ora":"18.00","casa":"Pro Victoria Fucsia","ospite":"Club Brianza Cavenago","ris":"3-1","parz":"25-22 25-13 18-25 25-19"},{"data":"2026-11-22","ora":"15.00","casa":"Usmate Blu","ospite":"Diavoli Rosa","ris":"0-3","parz":"16-25 19-25 14-25"},{"data":"2026-11-21","ora":"19.00","casa":"Segrate Gialla","ospite":"Pol. Ausonia","ris":"3-0","parz":"25-13 25-12 25-22"}],"rit":false},{"n":7,"partite":[{"data":"2026-11-29","ora":"15.30","casa":"Diavoli Rosa","ospite":"Pol. Ausonia","ris":"3-0","parz":"25-13 25-11 25-12"},{"data":"2026-11-28","ora":"15.30","casa":"Club Brianza Cavenago","ospite":"Usmate Blu","ris":"3-0","parz":"25-12 25-16 25-21"},{"data":"2026-11-28","ora":"17.30","casa":"Argentia Blu","ospite":"Pro Victoria Fucsia","ris":"3-0","parz":"25-22 25-22 27-25"},{"data":"2026-11-29","ora":"15.00","casa":"Cassina Blu","ospite":"Segrate Gialla","ris":"3-1","parz":"17-25 25-21 25-19 25-11"}],"rit":false},{"n":8,"partite":[{"data":"2026-12-06","ora":"15.00","casa":"Cassina Blu","ospite":"Pro Victoria Fucsia"},{"data":"2026-12-06","ora":"12.30","casa":"Argentia Blu","ospite":"Usmate Blu"},{"data":"2026-12-05","ora":"15.30","casa":"Club Brianza Cavenago","ospite":"Pol. Ausonia"},{"data":"2026-12-05","ora":"19.00","casa":"Segrate Gialla","ospite":"Diavoli Rosa"}],"rit":false},{"n":9,"partite":[{"data":"2026-12-13","ora":"15.30","casa":"Diavoli Rosa","ospite":"Club Brianza Cavenago"},{"data":"2026-12-12","ora":"18.00","casa":"Pol. Ausonia","ospite":"Argentia Blu"},{"data":"2026-12-13","ora":"15.00","casa":"Usmate Blu","ospite":"Cassina Blu"},{"data":"2026-12-12","ora":"18.00","casa":"Pro Victoria Fucsia","ospite":"Segrate Gialla"}],"rit":false},{"n":10,"partite":[{"data":"2026-12-19","ora":"18.00","casa":"Pro Victoria Fucsia","ospite":"Usmate Blu"},{"data":"2026-12-20","ora":"15.00","casa":"Cassina Blu","ospite":"Pol. Ausonia"},{"data":"2026-12-19","ora":"17.30","casa":"Argentia Blu","ospite":"Diavoli Rosa"},{"data":"2026-12-19","ora":"19.00","casa":"Segrate Gialla","ospite":"Club Brianza Cavenago"}],"rit":false},{"n":11,"partite":[{"data":"2027-01-09","ora":"15.00","casa":"Club Brianza Cavenago","ospite":"Argentia Blu"},{"data":"2027-01-10","ora":"16.00","casa":"Diavoli Rosa","ospite":"Cassina Blu"},{"data":"2027-01-09","ora":"18.00","casa":"Pol. Ausonia","ospite":"Pro Victoria Fucsia"},{"data":"2027-01-10","ora":"15.00","casa":"Usmate Blu","ospite":"Segrate Gialla"}],"rit":false},{"n":12,"partite":[{"data":"2027-01-17","ora":"15.00","casa":"Usmate Blu","ospite":"Pol. Ausonia"},{"data":"2027-01-16","ora":"18.00","casa":"Pro Victoria Fucsia","ospite":"Diavoli Rosa"},{"data":"2027-01-17","ora":"15.00","casa":"Cassina Blu","ospite":"Club Brianza Cavenago"},{"data":"2027-01-16","ora":"19.00","casa":"Segrate Gialla","ospite":"Argentia Blu"}],"rit":false},{"n":13,"partite":[{"data":"2027-01-23","ora":"17.30","casa":"Argentia Blu","ospite":"Cassina Blu"},{"data":"2027-01-23","ora":"15.00","casa":"Club Brianza Cavenago","ospite":"Pro Victoria Fucsia"},{"data":"2027-01-24","ora":"15.30","casa":"Diavoli Rosa","ospite":"Usmate Blu"},{"data":"2027-01-23","ora":"18.00","casa":"Pol. Ausonia","ospite":"Segrate Gialla"}],"rit":false},{"n":14,"partite":[{"data":"2027-01-30","ora":"18.00","casa":"Pol. Ausonia","ospite":"Diavoli Rosa"},{"data":"2027-01-31","ora":"15.00","casa":"Usmate Blu","ospite":"Club Brianza Cavenago"},{"data":"2027-01-30","ora":"18.00","casa":"Pro Victoria Fucsia","ospite":"Argentia Blu"},{"data":"2027-01-30","ora":"19.00","casa":"Segrate Gialla","ospite":"Cassina Blu"}],"rit":false}]}}</script>
+<script id="app">
+(function () {
+  var START = new Date(2026, 9, 12);           // lunedì della settimana 1
+  var WEEKS = 16;
+  var WD = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"];
+  var state = { classifiche: [], giornate: {}, resScope: "gir", days: new Map(), week: 1, tab: "week", admin: false, ready: true, dirty: false, updated: "" };
+  var ROOT_HTML = "<div class=\"app\">\n  <header class=\"top\">\n    <div class=\"brand\"><img class=\"logo\" alt=\"Vero Volley\" src=\"https://cdn.verovolley.com/wp-content/uploads/2019/07/cropped-logo-vero-volley-png-quadrato-1-192x192.png\" onerror=\"this.remove()\"><h1>Pro Victoria<small>U17 Fucsia · Girone C</small></h1><span id=\"adminTag\" class=\"badge\" hidden>Modifica attiva</span></div>\n    <div id=\"weekbar\" class=\"weeknav\">\n      <button class=\"arrow\" id=\"prev\" aria-label=\"Settimana precedente\">&#8249;</button>\n      <div class=\"weeklabel\"><b id=\"wk\">Settimana</b><span id=\"wkrange\"></span></div>\n      <button class=\"arrow\" id=\"next\" aria-label=\"Settimana successiva\">&#8250;</button>\n    </div>\n    <button class=\"today\" id=\"todayBtn\" hidden>Vai alla settimana corrente</button>\n  </header>\n  <main id=\"main\" aria-live=\"polite\"></main>\n</div>\n\n<nav class=\"nav\" aria-label=\"Sezioni\"><div>\n  <button data-tab=\"week\" aria-current=\"page\">Settimana</button>\n  <button data-tab=\"matches\">Partite</button>\n  <button data-tab=\"res\">Risultati</button>\n  <button data-tab=\"stand\">Classifiche</button>\n</div></nav>\n\n<div class=\"pubbar\" id=\"pubbar\" hidden><div><span id=\"pubmsg\">Modifiche non pubblicate</span><button class=\"btn primary\" id=\"pubBtn\" type=\"button\">Pubblica</button></div></div>\n<div id=\"sheetHost\"></div>";
+  document.getElementById("root").innerHTML = ROOT_HTML;
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function iso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); return x; }
+  function wdIdx(d) { return (d.getDay() + 6) % 7; }
+  function fmt(d, o) { return d.toLocaleDateString("it-IT", o); }
+  var TODAY = iso(new Date());
+  function refreshToday() {
+    var n = iso(new Date());
+    if (n !== TODAY) {
+      var wasCurrent = state.week === todayWeek();
+      TODAY = n;
+      if (wasCurrent) { var w = todayWeek(); state.week = w < 1 ? 1 : (w > WEEKS ? WEEKS : w); }
+      render();
+    }
+  }
+  setInterval(refreshToday, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshToday(); });
+  function todayWeek() {
+    var diff = Math.floor((parse(TODAY) - START) / 86400000);
+    return Math.floor(diff / 7) + 1;
+  }
+  (function init() {
+    var w = todayWeek();
+    state.week = w < 1 ? 1 : (w > WEEKS ? WEEKS : w);
+  })();
+
+  function h(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function split(s) { return (s || "").split(" / ").map(function (x) { return x.trim(); }).filter(Boolean); }
+  function mapsUrl(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+
+  var GIRONI = { "U17": "Under 17 Femminile · Girone C" };
+  function catOf(m) { return "U17"; }
+  function girOf(cat) {
+    var c = (state.classifiche || []).filter(function (x) { return x.cat === cat; })[0];
+    return c ? c.nome + " · " + c.girone : GIRONI[cat];
+  }
+  // true = Pro Victoria gioca in casa, false = fuori, null = non si capisce
+  function v7Home(m, where) {
+    var t = m.replace(/^U17\s*·?\s*/, "").replace(/\s*h\.\s*[\d.:]+\s*$/, "");
+    var parts = t.split(" - ");
+    if (parts.length === 2) {
+      if (/pro ?victoria/i.test(parts[0])) return true;
+      if (/pro ?victoria/i.test(parts[1])) return false;
+    }
+    if (where) return /monza - via silvio pellico/i.test(where);
+    return null;
+  }
+  function scoreBox(rv, pv, home) {
+    var wrap = h("div", "score-wrap");
+    var sc = h("div", "score");
+    sc.appendChild(h("span", "res", rv));
+    var mm = rv.match(/^(\d)\s*-\s*(\d)$/);
+    if (mm && home !== null) {
+      var a = +mm[1], b = +mm[2], mine = home ? a : b, theirs = home ? b : a;
+      if (mine !== theirs) sc.appendChild(h("span", "wl " + (mine > theirs ? "win" : "loss"), mine > theirs ? "Vittoria" : "Sconfitta"));
+    }
+    wrap.appendChild(sc);
+    if (pv) {
+      var st = h("div", "sets");
+      pv.split(/[\s,]+/).filter(Boolean).forEach(function (x) {
+        var q = x.match(/^(\d+)[-\/](\d+)$/), cls = null;
+        if (q && home !== null) { var hh = +q[1], aa = +q[2]; if ((home ? hh : aa) > (home ? aa : hh)) cls = "w"; }
+        st.appendChild(h("span", cls, x.replace("/", "-")));
+      });
+      wrap.appendChild(st);
+    }
+    return wrap;
+  }
+  function matchBlocks(partita, luogo, risultato, parziali, key) {
+    var ms = split(partita), ls = split(luogo), rs = split(risultato), ps = split(parziali), out = [];
+    var paired = ms.length === ls.length;
+    ms.forEach(function (m, i) {
+      var box = h("div", "match");
+      var where = paired ? ls[i] : (i === 0 ? ls.join(" / ") : "");
+      var title = h("div", "m");
+      var cat = catOf(m);
+      if (cat) title.appendChild(h("span", "gir", girOf(cat)));
+      title.appendChild(document.createTextNode(m));
+      box.appendChild(title);
+      var rv = rs.length === ms.length ? rs[i] : (i === 0 ? rs.join(" / ") : "");
+      var pv = ps.length === ms.length ? ps[i] : (ms.length === 1 ? ps.join(" ") : "");
+      if (rv) { box.classList.add("played"); box.appendChild(scoreBox(rv, pv, v7Home(m, where))); }
+      if (where) {
+        box.appendChild(h("div", "where", where));
+        var a = h("a", null, "Apri in Maps");
+        a.href = mapsUrl(where.replace(/\s*\(.*\)\s*$/, "") + " " + (where.match(/\((.*)\)/) || ["", ""])[1]);
+        a.target = "_blank"; a.rel = "noopener";
+        box.appendChild(a);
+      }
+      if (key && !rv && key >= TODAY) box.appendChild(calButton(key, m, where));
+      out.push(box);
+    });
+    return out;
+  }
+
+
+  // ---- calendario (come nell'app Passaggi) ----
+  var CAL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
+  function icsEsc(t) { return String(t || "").replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n"); }
+  function icsZ(d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
+  function calInfo(key, m, where) {
+    var tm = m.match(/\bh\.?\s*(\d{1,2})(?:[.:](\d{2}))?/i);
+    var title = "U17 " + m.replace(/\s*\bh\.?\s*\d{1,2}([.:]\d{2})?\s*$/i, "").trim();
+    var p = key.split("-").map(Number);
+    var start = new Date(p[0], p[1] - 1, p[2], tm ? +tm[1] : 18, tm && tm[2] ? +tm[2] : 0), end = new Date(start.getTime() + 2 * 3600000);
+    var venue = ((where || "").match(/\(([^)]*)\)\s*$/) || ["", ""])[1];
+    var bits = (where || "").replace(/\s*\([^)]*\)\s*$/, "").split(/\s+-\s+/).filter(Boolean);
+    var addr = bits.length > 1 ? bits[bits.length - 1] + ", " + bits[0] + ", Italia" : (bits[0] ? bits[0] + ", Italia" : "");
+    var maps = where ? mapsUrl(addr || where) : "";
+    var rec = state.days.get(key) || {};
+    var info = m + (venue ? "\n" + venue : "") + (maps ? "\nMappa: " + maps : "") + "\nUnder 17 Femminile · Girone C" + (rec.giornata ? " · Giornata " + rec.giornata : "");
+    return { key: key, uid: "pv-u17-" + (rec.gara || key) + "@newicon.it", title: title, start: start, end: end, addr: addr, info: info };
+  }
+  function icsEvent(c) {
+    return ["BEGIN:VEVENT", "UID:" + c.uid, "DTSTAMP:" + icsZ(new Date()), "DTSTART:" + icsZ(c.start), "DTEND:" + icsZ(c.end),
+      "SUMMARY:" + icsEsc(c.title), "LOCATION:" + icsEsc(c.addr), "DESCRIPTION:" + icsEsc(c.info),
+      "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(c.title), "END:VALARM", "END:VEVENT"];
+  }
+  function saveIcs(cs, name) {
+    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pro Victoria U17//IT", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+    cs.forEach(function (c) { ics = ics.concat(icsEvent(c)); });
+    ics.push("END:VCALENDAR");
+    function fold(l) { var o = ""; while (l.length > 70) { o += l.slice(0, 70) + "\r\n "; l = l.slice(70); } return o + l; }
+    var blob = new Blob([ics.map(fold).join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    var url = URL.createObjectURL(blob), dl = document.createElement("a");
+    dl.href = url; dl.download = name;
+    document.body.appendChild(dl); dl.click(); dl.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  function googleUrl(c) {
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(c.title) +
+      "&dates=" + icsZ(c.start) + "/" + icsZ(c.end) + "&location=" + encodeURIComponent(c.addr) + "&details=" + encodeURIComponent(c.info);
+  }
+  function calButton(key, m, where) {
+    var b = h("a", "cal"); b.href = "#";
+    b.innerHTML = CAL_ICON + "<span>Aggiungi al calendario</span>";
+    b.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var c = calInfo(key, m, where);
+      if (/android/i.test(navigator.userAgent)) { window.open(googleUrl(c), "_blank", "noopener"); return; }
+      saveIcs([c], "partita-" + key + ".ics");
+    });
+    return b;
+  }
+  function upcomingCals() {
+    var cs = [];
+    Array.from(state.days.keys()).sort().forEach(function (key) {
+      var rec = state.days.get(key);
+      if (!rec.partita || key < TODAY || rec.risultato) return;
+      var ms = split(rec.partita), ls = split(rec.luogo);
+      ms.forEach(function (m, i) { cs.push(calInfo(key, m, ms.length === ls.length ? ls[i] : ls.join(" / "))); });
+    });
+    return cs;
+  }
+
+
+  function dayCard(d) {
+    var key = iso(d), rec = state.days.get(key) || null;
+    var tag = state.admin ? "button" : "div";
+    var card = h(tag, "day" + (key === TODAY ? " is-today" : "") + (key < TODAY ? " past" : ""));
+    if (state.admin) { card.type = "button"; card.addEventListener("click", function () { openEditor(key); }); }
+    var dt = h("div", "date");
+    dt.appendChild(h("div", "wd", WD[wdIdx(d)].slice(0, 3)));
+    dt.appendChild(h("div", "num", String(d.getDate())));
+    dt.appendChild(h("div", "mo", fmt(d, { month: "short" })));
+    card.appendChild(dt);
+    var b = h("div", "body");
+    if (rec && rec.partita) {
+      matchBlocks(rec.partita, rec.luogo, rec.risultato, rec.parziali, key).forEach(function (m) { b.appendChild(m); });
+    }
+    if (!rec || !rec.partita) {
+      if (!b.children.length) b.appendChild(h("div", "nothing", state.admin ? "Vuoto" : "Nessuna partita"));
+    }
+    if (key < TODAY) b.insertBefore(h("div", "donetag", "✓ Passato"), b.firstChild);
+    if (key === TODAY) b.insertBefore(h("div", "donetag", "Oggi"), b.firstChild);
+    if (state.admin) b.appendChild(h("div", "editHint", "Tocca per modificare"));
+    card.appendChild(b);
+    return card;
+  }
+
+  function renderWeek(main) {
+    var mon = addDays(START, 7 * (state.week - 1));
+    var list = h("div", "days");
+    for (var i = 0; i < 7; i++) list.appendChild(dayCard(addDays(mon, i)));
+    main.appendChild(list);
+  }
+
+  function renderMatches(main) {
+    var rows = [];
+    state.days.forEach(function (rec, key) { if (rec.partita) rows.push([key, rec]); });
+    rows.sort(function (x, y) { return x[0] < y[0] ? -1 : 1; });
+    if (!rows.length) { main.appendChild(h("div", "empty", "Nessuna partita inserita.")); return; }
+    var up = rows.filter(function (r) { return r[0] > TODAY || (r[0] === TODAY && !r[1].risultato); });
+    var past = rows.filter(function (r) { return r[0] < TODAY; });
+    function block(title, arr, isPast, id) {
+      if (!arr.length) return;
+      var t = h("h2", "sec", title); if (id) t.id = id; main.appendChild(t);
+      var l = h("div", "list");
+      arr.forEach(function (r) {
+        var d = parse(r[0]), row = h("div", "mrow" + (isPast ? " past" : ""));
+        row.appendChild(h("div", "when", WD[wdIdx(d)] + " " + fmt(d, { day: "numeric", month: "long" })));
+        matchBlocks(r[1].partita, r[1].luogo, r[1].risultato, r[1].parziali, r[0]).forEach(function (m) { row.appendChild(m); });
+        if (state.admin) {
+          var eb = h("button", "btn", "Modifica"); eb.type = "button";
+          eb.addEventListener("click", function () { openEditor(r[0]); }); row.appendChild(eb);
+        }
+        l.appendChild(row);
+      });
+      main.appendChild(l);
+    }
+    if (!up.length) main.appendChild(h("div", "empty", "Nessuna partita da giocare."));
+    else {
+      var all = h("button", "calall"); all.type = "button";
+      all.innerHTML = CAL_ICON + "<span>Aggiungi tutte al calendario (" + up.length + ")</span>";
+      all.addEventListener("click", function () { saveIcs(upcomingCals(), "pro-victoria-u17.ics"); });
+      main.appendChild(all);
+      main.appendChild(h("div", "calnote", "Su iPhone tocca il file scaricato e poi «Aggiungi tutto». Ogni partita ha anche il suo tasto."));
+    }
+    block("Prossime partite", up, false);
+  }
+
+
+  function renderResults(main) {
+    var items = [];
+    state.days.forEach(function (rec, key) {
+      if (!rec.partita || key > TODAY || (key === TODAY && !rec.risultato)) return;
+      var ms = split(rec.partita), ls = split(rec.luogo), rs = split(rec.risultato), ps = split(rec.parziali);
+      ms.forEach(function (m, i) {
+        items.push({ key: key, m: m, cat: catOf(m),
+          where: ms.length === ls.length ? ls[i] : (i === 0 ? ls.join(" / ") : ""),
+          rv: rs.length === ms.length ? rs[i] : (ms.length === 1 ? rs.join(" ") : ""),
+          pv: ps.length === ms.length ? ps[i] : (ms.length === 1 ? ps.join(" ") : "") });
+      });
+    });
+    if (!items.length) { main.appendChild(h("div", "empty", "Nessuna partita ancora giocata.")); return; }
+    var cats = ["Tutti"].concat(Object.keys(GIRONI).filter(function (c) { return items.some(function (x) { return x.cat === c; }); }));
+    if (cats.indexOf(state.resFilter) < 0) state.resFilter = "Tutti";
+    if (cats.length === 2) state.resFilter = cats[1];
+    var chips = h("div", "chips");
+    if (cats.length > 2) cats.forEach(function (c) {
+      var b = h("button", null, c); b.type = "button";
+      b.setAttribute("aria-pressed", String(c === state.resFilter));
+      b.addEventListener("click", function () { state.resFilter = c; render(); });
+      chips.appendChild(b);
+    });
+    main.appendChild(chips);
+    var gg = (state.giornate || {})[state.resFilter];
+    if (gg && gg.length) {
+      var seg = h("div", "seg");
+      [["gir", "Tutto il girone"], ["v7", "Solo Pro Victoria"]].forEach(function (o) {
+        var b = h("button", null, o[1]); b.type = "button";
+        b.setAttribute("aria-pressed", String(state.resScope === o[0]));
+        b.addEventListener("click", function () { state.resScope = o[0]; render(); });
+        seg.appendChild(b);
+      });
+      main.appendChild(seg);
+      if (state.resScope === "gir") { renderGirone(main, gg); return; }
+    }
+    var list = items.filter(function (x) { return state.resFilter === "Tutti" || x.cat === state.resFilter; });
+    var w = 0, l = 0;
+    list.forEach(function (x) {
+      var mm = (x.rv || "").match(/^(\d)\s*-\s*(\d)$/), home = v7Home(x.m, x.where);
+      if (mm && home !== null) { var a = +mm[1], b = +mm[2]; if ((home ? a : b) > (home ? b : a)) w++; else if (a !== b) l++; }
+    });
+    main.appendChild(h("div", "tally", list.length + (list.length === 1 ? " partita giocata" : " partite giocate") + " · " + w + (w === 1 ? " vinta" : " vinte") + " · " + l + (l === 1 ? " persa" : " perse")));
+    var weeks = {};
+    list.forEach(function (x) {
+      var wk = Math.floor(Math.floor((parse(x.key) - START) / 86400000) / 7) + 1;
+      (weeks[wk] = weeks[wk] || []).push(x);
+    });
+    Object.keys(weeks).map(Number).sort(function (a, b) { return b - a; }).forEach(function (wk) {
+      var mon = addDays(START, 7 * (wk - 1)), sun = addDays(mon, 6);
+      main.appendChild(h("div", "wkhead", "Settimana " + wk + " · " + fmt(mon, { day: "numeric", month: "short" }) + " – " + fmt(sun, { day: "numeric", month: "short" })));
+      var lst = h("div", "list"), byDay = {};
+      weeks[wk].sort(function (a, b) { return a.key < b.key ? -1 : a.key > b.key ? 1 : 0; }).forEach(function (x) {
+        var row = byDay[x.key];
+        if (!row) {
+          var d = parse(x.key);
+          row = byDay[x.key] = h("div", "mrow past");
+          row.appendChild(h("div", "when", WD[wdIdx(d)] + " " + fmt(d, { day: "numeric", month: "long" })));
+          lst.appendChild(row);
+        }
+        matchBlocks(x.m, x.where, x.rv, x.pv).forEach(function (b) { row.appendChild(b); });
+      });
+      main.appendChild(lst);
+    });
+  }
+
+  function renderGirone(main, gg) {
+    var played = gg.filter(function (g) { return g.partite.some(function (p) { return p.ris; }); });
+    var last = played.length ? played[played.length - 1].n : 0;
+    var show = gg.filter(function (g) { return g.n <= last + 1; }).slice().reverse();
+    var gi = GIRONI[state.resFilter];
+    main.appendChild(h("div", "tally", (gi ? gi + " · " : "") + played.length + (played.length === 1 ? " giornata giocata" : " giornate giocate")));
+    show.forEach(function (g) {
+      var ds = g.partite.filter(function (p) { return p.ris || g.n > last; }).map(function (p) { return p.data; }).sort();
+      var d0 = parse(ds[0]), d1 = parse(ds[ds.length - 1]);
+      var span = ds[0] === ds[ds.length - 1] ? fmt(d0, { day: "numeric", month: "short" }) : fmt(d0, { day: "numeric", month: "short" }) + " – " + fmt(d1, { day: "numeric", month: "short" });
+      var done = g.partite.every(function (p) { return p.ris; });
+      var miss = g.partite.filter(function (p) { return !p.ris; }).length;
+      var far = g.partite.some(function (p) { return !p.ris && (parse(p.data) - parse(TODAY)) / 86400000 > 21; });
+      main.appendChild(h("div", "wkhead", "Giornata " + g.n + (g.rit ? " (ritorno)" : "") + " · " + span + (done ? "" : g.n > last ? " · da giocare" : (far ? " · " + miss + (miss === 1 ? " partita rinviata" : " partite rinviate") : " · in corso"))));
+      var box = h("div", "gday");
+      g.partite.forEach(function (p) {
+        var v7 = /pro victoria/i.test(p.casa + p.ospite);
+        var row = h("div", "gm" + (v7 ? " v7" : ""));
+        var tm = h("div", "tm");
+        var mm = (p.ris || "").match(/^(\d)-(\d)$/), hw = mm && +mm[1] > +mm[2], aw = mm && +mm[2] > +mm[1];
+        tm.appendChild(h("span", hw ? "w" : null, p.casa));
+        var dd = parse(p.data);
+        tm.appendChild(h("span", "sc" + (mm ? "" : " tbd"), mm ? mm[1] + "–" + mm[2] : WD[wdIdx(dd)].slice(0, 3) + " " + fmt(dd, { day: "numeric", month: "numeric" })));
+        tm.appendChild(h("span", aw ? "w" : null, p.ospite));
+        row.appendChild(tm);
+        row.appendChild(h("div", "meta", mm ? (p.parz || "").split(" ").join("  ·  ") + "  —  " + WD[wdIdx(dd)].slice(0, 3).toLowerCase() + " " + fmt(dd, { day: "numeric", month: "numeric" }) : "h. " + (p.ora || "")));
+        box.appendChild(row);
+      });
+      main.appendChild(box);
+    });
+  }
+
+  function renderStandings(main) {
+    var cl = state.classifiche || [];
+    if (!cl.length) { main.appendChild(h("div", "empty", "Classifiche non ancora inserite.")); return; }
+    main.appendChild(h("h2", "sec", "Dove siamo"));
+    var tiles = h("div", "tiles4");
+    cl.forEach(function (c, i) {
+      var me = c.righe.filter(function (r) { return r.v7; })[0];
+      var b = h("button"); b.type = "button";
+      var started = me && me.g > 0;
+      b.appendChild(h("b", null, started ? me.pos + "°" : "–"));
+      b.appendChild(h("span", null, c.nome));
+      b.appendChild(h("small", null, c.girone + (started ? " · " + me.pt + " pt" : " · ancora da giocare")));
+      b.addEventListener("click", function () { var el = document.getElementById("cl" + i); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      tiles.appendChild(b);
+    });
+    main.appendChild(tiles);
+    cl.forEach(function (c, i) {
+      var me = c.righe.filter(function (r) { return r.v7; })[0];
+      var card = h("section", "stand"); card.id = "cl" + i; card.style.scrollMarginTop = "150px";
+      var head = h("div", "standhead"), tt = h("div");
+      tt.appendChild(h("h3", null, c.nome));
+      tt.appendChild(h("div", "gir", c.girone));
+      head.appendChild(tt);
+      if (me && me.g > 0) {
+        var pb = h("div", "posbig");
+        pb.appendChild(h("b", null, me.pos + "°"));
+        pb.appendChild(h("small", null, "su " + c.righe.length + " · " + me.pt + " pt"));
+        head.appendChild(pb);
+      }
+      card.appendChild(head);
+      var wrap = h("div", "tablewrap"), tb = h("table"), hr = h("tr");
+      [["#", "Posizione"], ["Squadra", ""], ["Pt", "Punti"], ["G", "Giocate"], ["V", "Vinte"], ["P", "Perse"], ["Set", "Set vinti-persi"]].forEach(function (x) {
+        var th = h("th", null, x[0]); if (x[1]) th.title = x[1]; hr.appendChild(th);
+      });
+      tb.appendChild(hr);
+      c.righe.forEach(function (r) {
+        var tr = h("tr", r.v7 ? "v7" : null);
+        tr.appendChild(h("td", null, String(r.pos)));
+        tr.appendChild(h("td", "sq", r.squadra));
+        [r.pt, r.g, r.v, r.p].forEach(function (v) { tr.appendChild(h("td", null, String(v))); });
+        tr.appendChild(h("td", null, r.sv + "-" + r.sp));
+        tb.appendChild(tr);
+      });
+      wrap.appendChild(tb); card.appendChild(wrap);
+      if (c.agg) card.appendChild(h("div", "note", "Aggiornata al " + fmt(parse(c.agg), { day: "numeric", month: "long" })));
+      main.appendChild(card);
+    });
+  }
+
+  function render() {
+    var main = document.getElementById("main");
+    main.textContent = "";
+    var wkbar = document.getElementById("weekbar");
+    wkbar.hidden = state.tab !== "week";
+    var tb = document.getElementById("todayBtn");
+    tb.hidden = !(state.tab === "week" && state.week !== todayWeek() && todayWeek() >= 1 && todayWeek() <= WEEKS);
+    document.getElementById("adminTag").hidden = !state.admin;
+    var mon = addDays(START, 7 * (state.week - 1)), sun = addDays(mon, 6);
+    document.getElementById("wk").textContent = "Settimana " + state.week;
+    document.getElementById("wkrange").textContent = fmt(mon, { day: "numeric", month: "long" }) + " – " + fmt(sun, { day: "numeric", month: "long", year: "numeric" });
+    document.getElementById("prev").disabled = state.week <= 1;
+    document.getElementById("next").disabled = state.week >= WEEKS;
+    document.querySelectorAll(".nav button").forEach(function (b) {
+      if (b.dataset.tab === state.tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    if (state.tab === "week") renderWeek(main);
+    else if (state.tab === "matches") renderMatches(main);
+    else if (state.tab === "res") renderResults(main);
+    else if (state.tab === "stand") renderStandings(main);
+    else renderWeek(main);
+    if (state.updated) {
+      var up = new Date(state.updated);
+      if (!isNaN(up)) main.appendChild(h("div", "foot", "Dati aggiornati il " + fmt(up, { day: "numeric", month: "long", year: "numeric" })));
+    }
+    document.getElementById("pubbar").hidden = !(state.admin && state.dirty);
+  }
+
+  // editor (solo chi ha permessi di modifica)
+  function openEditor(key) {
+    var rec = state.days.get(key) || {}, d = parse(key);
+    var host = document.getElementById("sheetHost");
+    host.textContent = "";
+    var scrim = h("div", "scrim"), sheet = h("div", "sheet");
+    sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-label", "Modifica giorno");
+    sheet.appendChild(h("h2", null, WD[wdIdx(d)] + " " + fmt(d, { day: "numeric", month: "long" })));
+    function field(id, label, el) {
+      var w = h("div"); var l = h("label", null, label); l.htmlFor = id; el.id = id; w.appendChild(l); w.appendChild(el); return w;
+    }
+    function inp(v) { var i = document.createElement("input"); i.type = "text"; i.value = v || ""; i.autocomplete = "off"; return i; }
+    var fp = inp(rec.partita), fl = inp(rec.luogo), fs = inp(rec.risultato), fz = inp(rec.parziali);
+    sheet.appendChild(field("f-partita", "Partita (es. Pro Victoria Fucsia - Segrate Gialla h. 18.00)", fp));
+    sheet.appendChild(field("f-luogo", "Indirizzo partita", fl));
+    sheet.appendChild(field("f-risultato", "Risultato (es. 3-1; con due partite separa con /)", fs));
+    sheet.appendChild(field("f-parziali", "Parziali (es. 25-20 23-25 25-18 25-21; con due partite separa con /)", fz));
+    var err = h("div", "err"); sheet.appendChild(err);
+    var btns = h("div", "btns");
+    var cancel = h("button", "btn", "Annulla"), save = h("button", "btn primary", "Salva"), clear = h("button", "btn danger", "Svuota il giorno");
+    cancel.type = save.type = clear.type = "button";
+    btns.appendChild(cancel); btns.appendChild(save);
+    if (state.days.has(key)) btns.appendChild(clear);
+    sheet.appendChild(btns);
+    scrim.appendChild(sheet); host.appendChild(scrim);
+    function close() { host.textContent = ""; }
+    cancel.addEventListener("click", close);
+    scrim.addEventListener("click", function (e) { if (e.target === scrim) close(); });
+    var armed = false;
+    clear.addEventListener("click", function () {
+      if (!armed) { armed = true; clear.textContent = "Tocca ancora per svuotare"; return; }
+      state.days.delete(key); state.dirty = true; close(); render();
+    });
+    save.addEventListener("click", function () {
+      var data = { partita: fp.value.trim(), luogo: fl.value.trim(), risultato: fs.value.trim(), parziali: fz.value.trim() };
+      if (rec.gara) data.gara = rec.gara; if (rec.giornata) data.giornata = rec.giornata;
+      var empty = !data.partita && !data.luogo && !data.risultato && !data.parziali;
+      if (empty) state.days.delete(key); else state.days.set(key, data);
+      state.dirty = true; close(); render();
+    });
+    fp.focus();
+  }
+
+  // eventi
+  document.getElementById("prev").addEventListener("click", function () { if (state.week > 1) { state.week--; render(); window.scrollTo(0, 0); } });
+  document.getElementById("next").addEventListener("click", function () { if (state.week < WEEKS) { state.week++; render(); window.scrollTo(0, 0); } });
+  document.getElementById("todayBtn").addEventListener("click", function () { state.week = Math.min(Math.max(todayWeek(), 1), WEEKS); render(); });
+  document.querySelectorAll(".nav button").forEach(function (b) {
+    b.addEventListener("click", function () { state.tab = b.dataset.tab; render(); window.scrollTo(0, 0); });
+  });
+  var hash = (location.hash || "").replace("#", "");
+  if (hash === "partite") state.tab = "matches"; else if (hash === "risultati") state.tab = "res"; else if (hash === "classifiche") state.tab = "stand";
+
+  // dati incorporati nella pagina
+  try {
+    var seed = JSON.parse(document.getElementById("seed").textContent);
+    Object.keys(seed.days).forEach(function (k) { state.days.set(k, seed.days[k]); });
+    state.updated = seed.updated || "";
+    state.classifiche = seed.classifiche || [];
+    state.giornate = seed.giornate || {};
+  } catch (e) {}
+  render();
+
+  // pubblicazione (solo chi può modificare la pagina)
+  var PREFIX = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n';
+  var HEADLINKS = '<title>Pro Victoria U17</title>\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="PV U17">\n<meta name="theme-color" content="#C2187A">\n<link rel="apple-touch-icon" href="https://cdn.verovolley.com/wp-content/uploads/2019/07/cropped-logo-vero-volley-png-quadrato-1-180x180.png">\n<link rel="icon" href="https://cdn.verovolley.com/wp-content/uploads/2019/07/cropped-logo-vero-volley-png-quadrato-1-32x32.png">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">\n';
+  var CLOSE = "<" + "/script>";
+  function buildHtml() {
+    var obj = {};
+    Array.from(state.days.keys()).sort().forEach(function (k) { obj[k] = state.days.get(k); });
+    var seedJson = JSON.stringify({ updated: new Date().toISOString(), days: obj, classifiche: state.classifiche, giornate: state.giornate }).replace(/</g, "\\u003c");
+    return PREFIX + HEADLINKS +
+      '<style id="pagestyle">' + document.getElementById("pagestyle").textContent + "</style>\n" +
+      '<div id="root"></div>\n' +
+      '<script type="application/json" id="seed">' + seedJson + CLOSE + "\n" +
+      '<script id="app">' + document.getElementById("app").textContent + CLOSE + "\n" +
+      "\n</body></html>";
+  }
+  document.getElementById("pubBtn").addEventListener("click", async function () {
+    var btn = this, msg = document.getElementById("pubmsg");
+    btn.disabled = true; msg.textContent = "Pubblico…";
+    try {
+      var art = await window.claude.use("artifact");
+      if (!art) { msg.textContent = "Pubblicazione non disponibile da qui."; btn.disabled = false; return; }
+      await art.publish(buildHtml());
+    } catch (e) {
+      btn.disabled = false;
+      var c = e && e.code;
+      if (c === "conflict") msg.textContent = "Qualcuno ha pubblicato prima: ricarico la pagina.";
+      else if (c === "not_writer" || c === "not_granted" || c === "consent_required") { state.admin = false; state.dirty = false; render(); }
+      else msg.textContent = "Pubblicazione non riuscita. Riprova.";
+    }
+  });
+  (async function () {
+    try {
+      var user = await window.claude.use("user");
+      state.admin = user ? await user.canEdit() : false;
+    } catch (e) { state.admin = false; }
+    render();
+  })();
+})();
+</script>
+
+</body></html>
